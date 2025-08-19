@@ -1,2 +1,26 @@
-const {readFileAsync} = require('./file-manager.js');
-readFileAsync('input.txt');
+const { readFileAsync, writeFileSynch } = require('./file-manager.js');
+
+console.log(process.argv);
+const filePath=process.argv[3];
+const fileIO=process.argv[2];
+const content=process.argv[4];
+if(!filePath){
+    console.log("Please provide a file name.");
+    console.log("Usage : node index.js <file fileIO> <file path> <content if write fileIO>");
+    process.exit(1);
+}
+if (fileIO === 'read') {
+    if (!filePath) {
+        console.log('Please provide a file path for the read fileIO.');
+        return;
+    }
+    readFileAsync(filePath);
+} else if (fileIO === 'write') {
+    if (!filePath || !content) {
+        console.log('Please provide a file path and content for the write fileIO.');
+        return;
+    }
+    writeFileSynch(filePath, content);
+} else {
+    console.log('Invalid fileIO. Please use "read" or "write".');
+}
