@@ -18,7 +18,19 @@ const writeFileSynch= (filePath, content) => {
     console.error("Error writing this file : ", err);
    }
 }
+
+const writeFileAsync = (filePath, content) => {
+    fs.writeFile(filePath, content, 'utf-8', (err, data) => {
+        if(err){
+            console.error("Error writing file :", err);
+            return;
+        }
+        console.log("File written successfully");
+        console.log(data);
+    })
+}
 module.exports={
     readFileAsync,
-    writeFileSynch
+    writeFileSynch,
+    writeFileAsync
 }

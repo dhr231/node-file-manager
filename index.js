@@ -1,4 +1,4 @@
-const { readFileAsync, writeFileSynch } = require('./file-manager.js');
+const { readFileAsync, writeFileSynch, writeFileAsync } = require('./file-manager.js');
 
 console.log(process.argv);
 const filePath=process.argv[3];
@@ -20,7 +20,8 @@ if (fileIO === 'read') {
         console.log('Please provide a file path and content for the write fileIO.');
         return;
     }
-    writeFileSynch(filePath, content);
+    //writeFileSynch(filePath, content);
+    writeFileAsync(filePath, content);
 } else {
     console.log('Invalid fileIO. Please use "read" or "write".');
 }
